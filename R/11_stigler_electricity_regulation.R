@@ -166,6 +166,33 @@ pct(coef(m_fe)["regulated"])
 # About +13%**: within a state, prices did not fall after regulation. If anything
 # they rose. (Caveat: states also chose WHEN to regulate, so this is not perfect either.)
 
+# ---- 8. Table 4, 1912: the paper's regression, with the controls rebuilt ----
+# The paper does not print its controls, so we collected them from the 1910
+# census (urban population) and the 1912 electrical census (hydro share).
+# See stigler/README.md for sources and checks.
+u10 <- subset(read_course_csv("stigler/urban_population_25000plus.csv"), census_year == 1910)
+hp  <- read_course_csv("stigler/horsepower_1912.csv")
+d12 <- subset(rev, year == 1912)
+group_of <- function(u) if (u == "Delaware + Maryland + D.C.") c("Delaware", "Maryland", "District of Columbia") else u
+d12$urban_thousands <- sapply(d12$unit, function(u) sum(u10$pop_places_25000_plus[u10$state %in% group_of(u)])) / 1000
+d12$hydro_share     <- sapply(d12$unit, function(u) {h <- hp[hp$state %in% group_of(u), ]
+                                                     sum(h$hp_water_wheels_turbines) / sum(h$hp_all_prime_movers)})
+# 9 states had no city of 25,000 in 1910 (log of 0 is impossible): we use log10(U + 1).
+# The paper does not say how it handled them.
+m4 <- lm(log_price ~ log10(urban_thousands + 1) + hydro_share + regulated, data = d12)
+reg_table(m4, digits = 4); summary(m4)$r.squared
+summary(lm(log_price ~ log10(urban_thousands + 1) + hydro_share, data = d12))$r.squared
+subset(pub, table == 4 & sample == "all sales" & year == 1912, c(variable, estimate, std_error))
+#                     ours (47 units)     published (47 states)
+#   constant          0.688               0.663
+#   log urban pop    -0.040 (0.018)**    -0.029 (0.013)
+#   hydro share      -0.561 (0.063)***   -0.552 (0.062)
+#   regulation       -0.003 (0.059)       0.003 (0.059)
+#   R2 with / without regulation  0.657 / 0.657   vs   0.654 / 0.654
+# Replicated: hydro power makes electricity much cheaper, and regulation has
+# no effect at all in 1912 (only 6 states were regulated then).
+# The other years need the hydro share of 1922, 1932 and 1937, not collected yet.
+
 # ---- Discussion ---------------------------------------------------------------
 # 1. The naive comparison says regulation cuts prices by ~40%. With the right
 #    controls, Stigler and Friedland find no significant effect (except 1937).

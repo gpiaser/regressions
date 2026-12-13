@@ -41,7 +41,7 @@ Note: Table 4, domestic customers 1937, prints a standard error of .409 for the 
 
 ## Control variables of Tables 3 and 4 (collected from the original sources)
 
-The paper does not print its controls, so they are being rebuilt from the sources it names (or, when it names none, the obvious census source). Each file has a `source` column. **Status: urban population and income done; hydro share and fuel price still missing.**
+The paper does not print its controls, so they are being rebuilt from the sources it names (or, when it names none, the obvious census source). Each file has a `source` column. **Status: urban population (1910–1930), income (1919–21, 1929–37) and the 1912 hydro share are done. With them, Table 4 for 1912 is replicated (section 8 of the R script). The hydro share for 1922, 1932 and 1937 and the fuel price are still missing.**
 
 ### `urban_population_25000plus.csv`
 
@@ -60,11 +60,32 @@ Columns: `state`, `census_year` (1910, 1920, 1930), `pop_cities_100000_plus`, `p
 - Source: U.S. Office of Business Economics, *Personal Income by States since 1929* (Supplement to the Survey of Current Business, 1956), Table 2, p. 142. This is the source the paper cites (Table 3, note). Scan: [FRASER](https://fraser.stlouisfed.org/title/personal-income-states-since-1929-6154).
 - 1922 (Table 3) also needs the 1919–21 average from M. Leven, *Income in the Various States* (NBER, 1925), which is still missing. The paper interpolates linearly between the 1919–21 and 1929–31 averages.
 
+### `income_per_capita_1919_1921.csv`
+
+Per capita total individual income from all sources, current dollars, 1919, 1920 and 1921. Source: M. Leven, *Income in the Various States* (NBER, 1925), Table XLIV, p. 256 (scan: [Internet Archive](https://archive.org/details/incomeinvariouss00leve)). Read from the page image and checked against the OCR text. The paper cites Leven but does not say which of his income concepts it used: this is the only per capita table Leven prints for all states.
+
+### `horsepower_1912.csv`
+
+Horsepower of prime movers in commercial and municipal central stations, 1912: total, steam, water wheels and turbines, gas and oil engines, and `hydro_share` = water / total (the paper's definition for 1912 and 1922).
+Source: Census of Electrical Industries 1912, *Central Electric Light and Power Stations and Street and Electric Railways* (1915), Table 62, pp. 98–99 (scan: [Internet Archive](https://archive.org/details/cu31924030113058)).
+Check: for every state, total = steam + water + gas, and each column adds up to the printed U.S. total.
+
+### Replication of Table 4, 1912
+
+| | Ours (47 units) | Published |
+|---|---|---|
+| Constant | 0.688 | 0.663 |
+| log urban population | −0.040 (0.018) | −0.029 (0.013) |
+| Hydro share | −0.561 (0.063) | −0.552 (0.062) |
+| Regulation | −0.003 (0.059) | 0.003 (0.059) |
+| R² with / without regulation | 0.657 / 0.657 | 0.654 / 0.654 |
+
+Logs are base 10: natural logs give a hydro coefficient of −1.29. Nine states had no city of 25,000 in 1910, so we use log10(U + 1); the paper does not say what it did. That probably explains the small gap on urban population.
+
 ### Still missing
 
-- `H`, the hydro share: ratio of horsepower of water wheels and turbines to all prime movers (1912, 1922), and of hydro kW to all generator kW (1932, 1937). Source: Census of Electrical Industries, *Central Electric Light and Power Stations* (1912, 1922, 1932, 1937 volumes).
+- `H` for 1922 (Table 3 and Table 4), 1932 and 1937 (Table 4): Census of Electrical Industries, *Central Electric Light and Power Stations*, 1922, 1932 and 1937 volumes. We found no scan we could download (HathiTrust blocks automated downloads).
 - `pF`, the price of fuel in dollars per BTU-equivalent ton of bituminous coal (1922 only). The paper does not name its source.
-- Leven's 1919–21 income per head (see above).
 
 ## Checks of the transcription
 
