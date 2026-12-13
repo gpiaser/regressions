@@ -39,6 +39,33 @@ Average revenue per kWh (cents) for `domestic` and `commercial_industrial` custo
 The regression coefficients and standard errors printed in the paper, one row per coefficient, with the R² including and excluding regulation. Logs are base 10 (assumed: the paper does not say).
 Note: Table 4, domestic customers 1937, prints a standard error of .409 for the hydro share. It is probably a typo for .049, but it is kept as printed.
 
+## Control variables of Tables 3 and 4 (collected from the original sources)
+
+The paper does not print its controls, so they are being rebuilt from the sources it names (or, when it names none, the obvious census source). Each file has a `source` column. **Status: urban population and income done; hydro share and fuel price still missing.**
+
+### `urban_population_25000plus.csv`
+
+`U` in the paper: "population in cities over 25,000 (in thousands)". The paper gives no source and no rule for the years between censuses.
+Columns: `state`, `census_year` (1910, 1920, 1930), `pop_cities_100000_plus`, `pop_places_25000_to_100000`, `pop_places_25000_plus` (the sum: use this one, divided by 1,000).
+
+- 1930: Fifteenth Census, *Population*, Vol. I, Table 10, p. 16.
+- 1920 and 1910: Fourteenth Census, *Population*, Vol. I, Table 35, pp. 53–56.
+- Check: for every census year and both size classes, the state values add up exactly to the census's own totals for the 9 geographic divisions.
+- Which census goes with which year of Table 4 (1910 for 1912, 1920 for 1922, 1930 for 1932 and 1937?) is our choice: the paper does not say.
+
+### `income_per_capita_1929_1937.csv`
+
+`Y` in the paper: per capita state income, in dollars. Columns: `state`, `year` (1929, 1930, 1931, 1932, 1937), `income_per_capita_dollars`.
+
+- Source: U.S. Office of Business Economics, *Personal Income by States since 1929* (Supplement to the Survey of Current Business, 1956), Table 2, p. 142. This is the source the paper cites (Table 3, note). Scan: [FRASER](https://fraser.stlouisfed.org/title/personal-income-states-since-1929-6154).
+- 1922 (Table 3) also needs the 1919–21 average from M. Leven, *Income in the Various States* (NBER, 1925), which is still missing. The paper interpolates linearly between the 1919–21 and 1929–31 averages.
+
+### Still missing
+
+- `H`, the hydro share: ratio of horsepower of water wheels and turbines to all prime movers (1912, 1922), and of hydro kW to all generator kW (1932, 1937). Source: Census of Electrical Industries, *Central Electric Light and Power Stations* (1912, 1922, 1932, 1937 volumes).
+- `pF`, the price of fuel in dollars per BTU-equivalent ton of bituminous coal (1922 only). The paper does not name its source.
+- Leven's 1919–21 income per head (see above).
+
 ## Checks of the transcription
 
 - Table A2 and Table A3 were read from the PDF text and checked against the page images. Every number in Table A3 matches the PDF text.
