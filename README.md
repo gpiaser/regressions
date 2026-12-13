@@ -10,7 +10,7 @@ Every regression shown in the slides can be reproduced with the scripts in `R/`.
 3. Run `R/00_install_packages.R` once. It installs four packages: `lmtest`, `sandwich`, `car`, `tseries`.
 4. Open any script and run it line by line. Each script runs on its own: it reads its data from your copy of the repository, or downloads it from GitHub if it can't find it.
 
-Stars follow the convention of the slides: \* 10%, \*\* 5%, \*\*\* 1%. R's own `summary()` uses another code (\* 5%, \*\* 1%, \*\*\* 0.1%), so the scripts also print a small table, `reg_table()`, with the slides' stars.
+Stars follow R's own `summary()` convention, which is also the one in the slides: \* 5%, \*\* 1%, \*\*\* 0.1% (and `.` for 10%). The scripts also print a small table, `reg_table()`, with the coefficient, standard error, p-value and stars on one line.
 
 ## R scripts
 

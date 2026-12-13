@@ -18,9 +18,9 @@ read_course_csv <- function(path) {
   for (p in c(path, file.path("..", path))) if (file.exists(p)) return(read.csv(p))
   read.csv(paste0(repo_url, path))
 }
-# Stars as in the course slides: * 10%, ** 5%, *** 1%.
-# Careful: R's own summary() uses another code (* 5%, ** 1%, *** 0.1%, . 10%).
-stars <- function(p) ifelse(p < 0.01, "***", ifelse(p < 0.05, "**", ifelse(p < 0.10, "*", "")))
+# Stars as in the course slides and in R's own summary(): * 5%, ** 1%, *** 0.1%
+# (summary() also prints "." for 10%; we do the same).
+stars <- function(p) ifelse(p < 0.001, "***", ifelse(p < 0.01, "**", ifelse(p < 0.05, "*", ifelse(p < 0.10, ".", ""))))
 # reg_table() prints coefficient, standard error, p-value and stars, one row per variable.
 # It accepts a fitted lm() model or a coefficient table from lmtest::coeftest().
 reg_table <- function(x, digits = 3) {
@@ -49,8 +49,8 @@ sum(residuals(m1)^2)
 # ---- 2. The full model -------------------------------------------------------
 m <- lm(sales ~ ad + price + region, data = stores)
 summary(m)     # R's own output (remember: its stars are not the slides' stars)
-reg_table(m)   # the course convention: * 10%, ** 5%, *** 1%
-# Expected: ad about 2.96***, price about -1.05***, South about -6.2***, East about 3.8*
+reg_table(m)   # the course convention: * 5%, ** 1%, *** 0.1% (. 10%)
+# Expected: ad about 2.96***, price about -1.05***, South about -6.2**, East about 3.8 (.)
 # R-squared about 0.64, F about 103.
 
 # ---- 3. Reading the F test and the R-squared ---------------------------------

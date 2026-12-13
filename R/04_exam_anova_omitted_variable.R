@@ -16,9 +16,9 @@ read_course_csv <- function(path) {
   for (p in c(path, file.path("..", path))) if (file.exists(p)) return(read.csv(p))
   read.csv(paste0(repo_url, path))
 }
-# Stars as in the course slides: * 10%, ** 5%, *** 1%.
-# Careful: R's own summary() uses another code (* 5%, ** 1%, *** 0.1%, . 10%).
-stars <- function(p) ifelse(p < 0.01, "***", ifelse(p < 0.05, "**", ifelse(p < 0.10, "*", "")))
+# Stars as in the course slides and in R's own summary(): * 5%, ** 1%, *** 0.1%
+# (summary() also prints "." for 10%; we do the same).
+stars <- function(p) ifelse(p < 0.001, "***", ifelse(p < 0.01, "**", ifelse(p < 0.05, "*", ifelse(p < 0.10, ".", ""))))
 # reg_table() prints coefficient, standard error, p-value and stars, one row per variable.
 # It accepts a fitted lm() model or a coefficient table from lmtest::coeftest().
 reg_table <- function(x, digits = 3) {
@@ -39,7 +39,7 @@ tapply(exam$grade, list(exam$prof, exam$foreign_student), mean)
 # ---- (1) ANOVA = regression of grade on prof dummies -------------------------
 m1 <- lm(grade ~ prof, data = exam)
 reg_table(m1)
-# Expected: Prof B -0.22 (ns), Prof C -2.15***, R-squared 0.11
+# Expected: Prof B -0.22 (ns), Prof C -2.15**, R-squared 0.11
 car::linearHypothesis(m1, c("profB = 0", "profC = 0"))   # F = 5.19, p = 0.007
 summary(aov(grade ~ prof, data = exam))                   # the textbook ANOVA: same F
 

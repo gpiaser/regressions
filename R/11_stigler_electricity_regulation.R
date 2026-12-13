@@ -33,9 +33,9 @@ read_course_csv <- function(path) {
   for (p in c(path, file.path("..", path))) if (file.exists(p)) return(read.csv(p))
   read.csv(paste0(repo_url, path))
 }
-# Stars as in the course slides: * 10%, ** 5%, *** 1%.
-# Careful: R's own summary() uses another code (* 5%, ** 1%, *** 0.1%, . 10%).
-stars <- function(p) ifelse(p < 0.01, "***", ifelse(p < 0.05, "**", ifelse(p < 0.10, "*", "")))
+# Stars as in the course slides and in R's own summary(): * 5%, ** 1%, *** 0.1%
+# (summary() also prints "." for 10%; we do the same).
+stars <- function(p) ifelse(p < 0.001, "***", ifelse(p < 0.01, "**", ifelse(p < 0.05, "*", ifelse(p < 0.10, ".", ""))))
 # reg_table() prints coefficient, standard error, p-value and stars, one row per variable.
 # It accepts a fitted lm() model or a coefficient table from lmtest::coeftest().
 reg_table <- function(x, digits = 3) {
@@ -101,7 +101,7 @@ p1907$future_regulator <- as.integer(!is.na(p1907$commission_year) & p1907$commi
 m0 <- lm(log_price ~ future_regulator, data = p1907)
 reg_table(m0)
 pct(coef(m0)["future_regulator"])
-# About -37%***, BEFORE any commission existed. Regulation cannot have caused this.
+# About -37%**, BEFORE any commission existed. Regulation cannot have caused this.
 # States that chose to regulate were different (more urban, more industrial,
 # cheaper power): the "regulated" dummy is NOT assigned at random. That is
 # endogeneity (here: self-selection, a form of omitted variable).
@@ -111,8 +111,8 @@ d22 <- merge(subset(rev, year == 1922),
              setNames(p1907[, c("unit", "log_price")], c("unit", "log_price_1907")))
 m1 <- lm(log_price ~ regulated, data = d22)                    # naive
 m2 <- lm(log_price ~ regulated + log_price_1907, data = d22)   # + price before regulation
-reg_table(m1); pct(coef(m1)["regulated"])   # about -0.20***  (-37%)
-reg_table(m2); pct(coef(m2)["regulated"])   # about -0.12**   (-24%)
+reg_table(m1); pct(coef(m1)["regulated"])   # about -0.21**   (-38%)
+reg_table(m2); pct(coef(m2)["regulated"])   # about -0.12*    (-25%)
 # The paper controls for what drives costs and demand instead of the 1907 price:
 subset(pub, table == 3 & dependent == "log revenue per kWh",
        c(variable, estimate, std_error))
@@ -122,7 +122,7 @@ subset(pub, table == 4 & sample == "all sales" & variable == "regulation",
 # Table 4 (1922, fewer controls): regulation -0.0708 (s.e. 0.0596), about -15%, not significant.
 # Different specifications, same year: the more we control for what makes states different,
 # the smaller the regulation coefficient: -37% -> -24% -> -15% -> -2.5%.
-# Note: in 1937 the paper DOES find a significant effect (-0.102, s.e. 0.043, **),
+# Note: in 1937 the paper DOES find a significant effect (-0.102, s.e. 0.043, *),
 # mostly for commercial and industrial customers; the authors argue it would
 # vanish with a fuller analysis.
 # We cannot re-run Tables 3 and 4: the control variables are not printed.
@@ -165,7 +165,7 @@ panel <- subset(rev, !grepl("+", unit, fixed = TRUE))   # single states only
 m_fe <- lm(log_price ~ regulated + factor(unit) + factor(year), data = panel)
 reg_table(m_fe)["regulated", ]
 pct(coef(m_fe)["regulated"])
-# About +13%**: within a state, prices did not fall after regulation. If anything
+# About +13%*: within a state, prices did not fall after regulation. If anything
 # they rose. (Caveat: states also chose WHEN to regulate, so this is not perfect either.)
 
 # ---- 8. Table 4, 1912: the paper's regression, with the controls rebuilt ----
@@ -187,7 +187,7 @@ summary(lm(log_price ~ log10(urban_thousands + 1) + hydro_share, data = d12))$r.
 subset(pub, table == 4 & sample == "all sales" & year == 1912, c(variable, estimate, std_error))
 #                     ours (47 units)     published (47 states)
 #   constant          0.688               0.663
-#   log urban pop    -0.040 (0.018)**    -0.029 (0.013)
+#   log urban pop    -0.040 (0.018)*     -0.029 (0.013)
 #   hydro share      -0.561 (0.063)***   -0.552 (0.062)
 #   regulation       -0.003 (0.059)       0.003 (0.059)
 #   R2 with / without regulation  0.657 / 0.657   vs   0.654 / 0.654
@@ -236,7 +236,7 @@ m4_22 <- lm(log_price ~ log10(urban_thousands + 1) + hydro_share + regulated, da
 reg_table(m4_22, digits = 4); summary(m4_22)$r.squared
 #                     ours                published
 #   constant          0.737               0.730
-#   log urban pop    -0.055 (0.022)**    -0.053 (0.024)
+#   log urban pop    -0.055 (0.022)*     -0.053 (0.024)
 #   hydro share      -0.474 (0.075)***   -0.508 (0.081)
 #   regulation       -0.084 (0.055)      -0.071 (0.060)
 #   R2 with / without regulation  0.568 / 0.544   vs   0.546 / 0.531
@@ -248,11 +248,11 @@ m3_22 <- lm(log_price ~ log10(urban_thousands + 1) + log10(fuel_price) + log10(i
 reg_table(m3_22, digits = 4); summary(m3_22)$r.squared
 subset(pub, table == 3 & dependent == "log revenue per kWh" & year == 1922, c(variable, estimate, std_error))
 #                     ours                published
-#   log urban pop    -0.077 (0.023)***   -0.059 (0.025)
-#   log fuel price   -0.238 (0.110)**    +0.060 (0.167)
-#   log income        0.357 (0.177)*      0.230 (0.204)
+#   log urban pop    -0.077 (0.023)**    -0.059 (0.025)
+#   log fuel price   -0.238 (0.110)*     +0.060 (0.167)
+#   log income        0.357 (0.177).      0.230 (0.204)
 #   hydro share      -0.403 (0.077)***   -0.498 (0.083)
-#   regulation       -0.140 (0.059)**    -0.0109 (0.0068)
+#   regulation       -0.140 (0.059)*     -0.0109 (0.0068)
 #   R2 with / without regulation  0.627 / 0.576   vs   0.567 / 0.540
 # Look at the regulation row. The published coefficient AND its standard error
 # are about 10 times smaller than ours, and 10 times smaller than the same
@@ -301,9 +301,9 @@ for (yr in c(1932, 1937)) {
 #                     1932 ours          1932 published     1937 ours          1937 published
 #   units             42                 42                 39                 39
 #   log urban pop    -0.069 (0.018)***  -0.048 (0.014)     -0.075 (0.019)***  -0.049 (0.016)
-#   log income        0.184 (0.088)**    0.141 (0.090)      0.205 (0.122)      0.123 (0.121)
+#   log income        0.184 (0.088)*     0.141 (0.090)      0.205 (0.122)      0.123 (0.121)
 #   hydro share      -0.344 (0.055)***  -0.336 (0.058)     -0.287 (0.059)***  -0.257 (0.059)
-#   regulation       -0.057 (0.039)     -0.063 (0.041)     -0.089 (0.042)**   -0.102 (0.043)
+#   regulation       -0.057 (0.039)     -0.063 (0.041)     -0.089 (0.042)*    -0.102 (0.043)
 #   R2 with / without regulation  .617/.595 vs .580/.554     .526/.465 vs .496/.413
 # Replicated: regulation lowers prices by about 12% in 1932 (not significant)
 # and 19% in 1937 (significant at 5%), as in the paper. Our urban coefficient is
