@@ -1,0 +1,336 @@
+unit,year,revenue_cents
+Maine,1907,1.90
+Maine,1912,1.42
+Maine,1917,1.51
+Maine,1922,1.62
+Maine,1927,2.06
+Maine,1932,1.96
+Maine,1937,2.03
+New Hampshire,1907,2.36
+New Hampshire,1912,1.69
+New Hampshire,1917,1.78
+New Hampshire,1922,3.92
+New Hampshire,1927,4.39
+New Hampshire,1932,3.80
+New Hampshire,1937,3.03
+Vermont,1907,2.62
+Vermont,1912,1.91
+Vermont,1917,2.21
+Vermont,1922,1.89
+Vermont,1927,
+Vermont,1932,
+Vermont,1937,
+Massachusetts,1907,4.66
+Massachusetts,1912,3.96
+Massachusetts,1917,2.82
+Massachusetts,1922,3.23
+Massachusetts,1927,3.74
+Massachusetts,1932,3.79
+Massachusetts,1937,3.05
+Rhode Island,1907,4.50
+Rhode Island,1912,3.44
+Rhode Island,1917,2.32
+Rhode Island,1922,2.32
+Rhode Island,1927,
+Rhode Island,1932,
+Rhode Island,1937,
+Connecticut,1907,3.50
+Connecticut,1912,3.53
+Connecticut,1917,2.64
+Connecticut,1922,3.25
+Connecticut,1927,3.46
+Connecticut,1932,3.56
+Connecticut,1937,2.81
+New York,1907,2.19
+New York,1912,2.22
+New York,1917,1.86
+New York,1922,2.09
+New York,1927,2.58
+New York,1932,3.05
+New York,1937,2.21
+New Jersey,1907,4.17
+New Jersey,1912,2.71
+New Jersey,1917,2.50
+New Jersey,1922,3.22
+New Jersey,1927,4.04
+New Jersey,1932,3.97
+New Jersey,1937,3.03
+Pennsylvania,1907,3.49
+Pennsylvania,1912,2.22
+Pennsylvania,1917,1.50
+Pennsylvania,1922,2.15
+Pennsylvania,1927,2.40
+Pennsylvania,1932,2.55
+Pennsylvania,1937,1.96
+Ohio,1907,3.38
+Ohio,1912,2.75
+Ohio,1917,1.85
+Ohio,1922,2.36
+Ohio,1927,2.60
+Ohio,1932,2.73
+Ohio,1937,2.01
+Indiana,1907,3.18
+Indiana,1912,2.86
+Indiana,1917,2.42
+Indiana,1922,3.02
+Indiana,1927,2.89
+Indiana,1932,3.11
+Indiana,1937,2.24
+Illinois,1907,2.94
+Illinois,1912,2.28
+Illinois,1917,1.93
+Illinois,1922,2.24
+Illinois,1927,2.62
+Illinois,1932,2.68
+Illinois,1937,2.20
+Michigan,1907,2.22
+Michigan,1912,1.89
+Michigan,1917,1.46
+Michigan,1922,2.01
+Michigan,1927,2.40
+Michigan,1932,2.67
+Michigan,1937,1.94
+Wisconsin,1907,3.67
+Wisconsin,1912,2.36
+Wisconsin,1917,1.82
+Wisconsin,1922,2.43
+Wisconsin,1927,2.77
+Wisconsin,1932,3.18
+Wisconsin,1937,2.41
+Minnesota,1907,2.74
+Minnesota,1912,2.76
+Minnesota,1917,1.74
+Minnesota,1922,2.85
+Minnesota,1927,3.14
+Minnesota,1932,3.15
+Minnesota,1937,2.63
+Iowa,1907,5.44
+Iowa,1912,5.23
+Iowa,1917,1.29
+Iowa,1922,1.94
+Iowa,1927,3.72
+Iowa,1932,3.79
+Iowa,1937,2.66
+Missouri,1907,3.57
+Missouri,1912,3.56
+Missouri,1917,2.86
+Missouri,1922,3.10
+Missouri,1927,2.83
+Missouri,1932,2.64
+Missouri,1937,2.22
+North Dakota,1907,5.69
+North Dakota,1912,6.52
+North Dakota,1917,7.05
+North Dakota,1922,6.73
+North Dakota,1927,8.02
+North Dakota,1932,6.01
+North Dakota,1937,4.36
+South Dakota,1907,3.35
+South Dakota,1912,4.03
+South Dakota,1917,5.41
+South Dakota,1922,5.58
+South Dakota,1927,7.27
+South Dakota,1932,5.65
+South Dakota,1937,4.33
+Nebraska,1907,4.44
+Nebraska,1912,4.41
+Nebraska,1917,3.11
+Nebraska,1922,3.59
+Nebraska,1927,3.57
+Nebraska,1932,3.24
+Nebraska,1937,2.78
+Kansas,1907,2.20
+Kansas,1912,1.77
+Kansas,1917,2.08
+Kansas,1922,2.68
+Kansas,1927,3.27
+Kansas,1932,3.29
+Kansas,1937,2.66
+Virginia,1907,3.05
+Virginia,1912,2.40
+Virginia,1917,1.72
+Virginia,1922,1.88
+Virginia,1927,2.44
+Virginia,1932,2.65
+Virginia,1937,2.22
+West Virginia,1907,2.44
+West Virginia,1912,2.32
+West Virginia,1917,1.55
+West Virginia,1922,1.36
+West Virginia,1927,
+West Virginia,1932,
+West Virginia,1937,1.59
+North Carolina,1907,2.70
+North Carolina,1912,1.08
+North Carolina,1917,1.34
+North Carolina,1922,2.12
+North Carolina,1927,1.30
+North Carolina,1932,1.79
+North Carolina,1937,1.59
+South Carolina,1907,1.07
+South Carolina,1912,.86
+South Carolina,1917,.48
+South Carolina,1922,1.01
+South Carolina,1927,1.54
+South Carolina,1932,1.65
+South Carolina,1937,
+Georgia,1907,1.23
+Georgia,1912,1.45
+Georgia,1917,1.13
+Georgia,1922,1.27
+Georgia,1927,1.97
+Georgia,1932,2.19
+Georgia,1937,
+Florida,1907,5.94
+Florida,1912,4.91
+Florida,1917,4.54
+Florida,1922,5.24
+Florida,1927,5.51
+Florida,1932,4.59
+Florida,1937,3.90
+Kentucky,1907,4.01
+Kentucky,1912,3.65
+Kentucky,1917,3.38
+Kentucky,1922,3.55
+Kentucky,1927,3.20
+Kentucky,1932,3.12
+Kentucky,1937,2.30
+Tennessee,1907,3.61
+Tennessee,1912,2.78
+Tennessee,1917,.70
+Tennessee,1922,2.04
+Tennessee,1927,2.40
+Tennessee,1932,1.90
+Tennessee,1937,1.99
+Alabama,1907,2.92
+Alabama,1912,2.22
+Alabama,1917,.79
+Alabama,1922,1.22
+Alabama,1927,1.66
+Alabama,1932,1.69
+Alabama,1937,
+Mississippi,1907,4.08
+Mississippi,1912,3.38
+Mississippi,1917,3.66
+Mississippi,1922,4.66
+Mississippi,1927,4.67
+Mississippi,1932,3.59
+Mississippi,1937,
+Arkansas,1907,5.84
+Arkansas,1912,5.50
+Arkansas,1917,4.01
+Arkansas,1922,4.33
+Arkansas,1927,4.46
+Arkansas,1932,3.22
+Arkansas,1937,2.64
+Louisiana,1907,4.53
+Louisiana,1912,3.86
+Louisiana,1917,3.27
+Louisiana,1922,5.26
+Louisiana,1927,3.05
+Louisiana,1932,2.55
+Louisiana,1937,2.06
+Oklahoma,1907,4.32
+Oklahoma,1912,4.37
+Oklahoma,1917,3.24
+Oklahoma,1922,3.39
+Oklahoma,1927,3.26
+Oklahoma,1932,3.12
+Oklahoma,1937,2.36
+Texas,1907,4.82
+Texas,1912,4.38
+Texas,1917,2.94
+Texas,1922,3.18
+Texas,1927,3.09
+Texas,1932,2.82
+Texas,1937,2.36
+Montana,1907,1.57
+Montana,1912,.84
+Montana,1917,.74
+Montana,1922,.81
+Montana,1927,
+Montana,1932,
+Montana,1937,
+Idaho,1907,4.85
+Idaho,1912,1.22
+Idaho,1917,1.37
+Idaho,1922,.70
+Idaho,1927,2.00
+Idaho,1932,2.06
+Idaho,1937,1.56
+Wyoming,1907,5.51
+Wyoming,1912,5.08
+Wyoming,1917,3.32
+Wyoming,1922,4.97
+Wyoming,1927,5.17
+Wyoming,1932,4.49
+Wyoming,1937,3.64
+Colorado,1907,2.57
+Colorado,1912,2.49
+Colorado,1917,2.09
+Colorado,1922,2.85
+Colorado,1927,3.39
+Colorado,1932,4.10
+Colorado,1937,3.10
+New Mexico,1907,5.66
+New Mexico,1912,4.93
+New Mexico,1917,4.93
+New Mexico,1922,5.32
+New Mexico,1927,7.15
+New Mexico,1932,
+New Mexico,1937,
+Arizona,1907,5.72
+Arizona,1912,3.12
+Arizona,1917,2.65
+Arizona,1922,2.59
+Arizona,1927,2.53
+Arizona,1932,
+Arizona,1937,
+Utah,1907,9.01
+Utah,1912,1.42
+Utah,1917,.98
+Utah,1922,4.41
+Utah,1927,
+Utah,1932,
+Utah,1937,
+Nevada,1907,1.14
+Nevada,1912,1.34
+Nevada,1917,1.46
+Nevada,1922,1.65
+Nevada,1927,2.54
+Nevada,1932,2.70
+Nevada,1937,2.47
+Washington,1907,1.06
+Washington,1912,2.57
+Washington,1917,1.66
+Washington,1922,1.41
+Washington,1927,1.51
+Washington,1932,1.45
+Washington,1937,1.44
+Oregon,1907,1.94
+Oregon,1912,2.09
+Oregon,1917,2.11
+Oregon,1922,1.39
+Oregon,1927,2.09
+Oregon,1932,2.10
+Oregon,1937,1.89
+California,1907,1.97
+California,1912,1.39
+California,1917,1.29
+California,1922,1.57
+California,1927,2.18
+California,1932,2.20
+California,1937,1.82
+Vermont + Rhode Island,1927,3.44
+Vermont + Rhode Island,1932,3.54
+Vermont + Rhode Island,1937,2.81
+Montana + Utah,1927,1.08
+Montana + Utah,1932,1.94
+Montana + Utah,1937,1.13
+Delaware + Maryland + D.C.,1907,3.68
+Delaware + Maryland + D.C.,1912,3.22
+Delaware + Maryland + D.C.,1917,2.01
+Delaware + Maryland + D.C.,1922,2.52
+Delaware + Maryland + D.C.,1937,1.95
+Delaware + Maryland + D.C. + West Virginia,1927,2.39
+Delaware + Maryland + D.C. + West Virginia,1932,2.35

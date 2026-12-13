@@ -27,6 +27,7 @@ Stars follow the convention of the slides: \* 10%, \*\* 5%, \*\*\* 1%. R's own `
 | `R/08_heteroskedasticity_robust_bootstrap.R` | 6 (technical) | Heteroskedasticity, robust standard errors, bootstrap |
 | `R/09_omitted_variable_more_data.R` | 6 (structural) | Omitted talent in a wage regression: more data gives a more precise wrong answer |
 | `R/10_finance_time_series.R` | 6 (technical) | S&P 500 prices vs returns, Dickey-Fuller test, spurious regression with Brent, random walks |
+| `R/11_stigler_electricity_regulation.R` | 6 (structural) | Real data: did state commissions lower electricity prices? Stigler and Friedland (1962), self-selection of regulated states |
 
 ## Simulated data for the slides' examples (`simulated/`)
 
@@ -77,3 +78,9 @@ Brent source: U.S. Energy Information Administration (EIA), via github.com/datas
 | `brent` | Brent spot price, USD per barrel |
 
 Used to show spurious regression between two trending series (levels vs. returns).
+
+## `stigler/` (real data)
+
+Tables transcribed from Stigler and Friedland (1962), "What Can Regulators Regulate? The Case of Electricity", *Journal of Law and Economics* 5: state commission dates, average revenue per kWh by state (1907 to 1937), and the 20 utilities of the investor test. The paper's published regression results are included too. See [`stigler/README.md`](stigler/README.md) for sources, page numbers and transcription checks.
+
+Regulated states had prices 30 to 40% lower, but they were already cheaper in 1907, before any commission existed. Once the paper controls for what makes states different, the regulation effect is small and not significant.
