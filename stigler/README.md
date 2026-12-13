@@ -43,28 +43,30 @@ Note: Table 4, domestic customers 1937, prints a standard error of .409 for the 
 
 One row per state (or group of states) and year: 1912 (47 rows), 1922 (47), 1932 (42), 1937 (39). Built by `stigler/make_regression_dataset.R` from the files below, with the same code as `R/11`.
 
+Column names follow the equation log P = β0 + β1 R + β2 log U + β3 log F + β4 log Y + β5 H. All logs are base 10.
+
 | Column | Meaning |
 |---|---|
 | `unit`, `year` | State or group of states (see Table A2), year |
-| `revenue_cents`, `log_price` | Average revenue per kWh (Table A2), and its log10 |
-| `commission_year`, `regulated` | Year of the commission (latest in a group); `regulated` = 1 if commission year ≤ year − 3 |
-| `urban_thousands`, `log_urban` | Population of places of 25,000+ in thousands (1910 census for 1912, 1920 for 1922, 1930 for 1932 and 1937); `log_urban` = log10(U + 1), because some states have no such city (U = 0) |
-| `hydro_share`, `hydro_measure` | Hydro share, measured with horsepower (1912, 1922) or kilowatts (1932, 1937) |
-| `income`, `log_income` | Income per head in dollars (1922 interpolated, 1932 and 1937 OBE; empty for 1912), and its log10 |
-| `fuel_price`, `log_fuel_price` | Dollars per ton of coal equivalent (1922 only), and its log10 |
+| `P`, `logP` | Average revenue per kWh in cents (Table A2) |
+| `R`, `commission_year` | `R` = 1 if the commission year (latest in a group) ≤ year − 3 |
+| `U`, `logU` | Population of places of 25,000+ in thousands (1910 census for 1912, 1920 for 1922, 1930 for 1932 and 1937). **`logU` = log10(U + 1)**, because some states have no such city (U = 0) |
+| `F`, `logF` | Dollars per ton of coal equivalent, 1922 only |
+| `Y`, `logY` | Income per head in dollars (1922 interpolated, 1932 and 1937 OBE; empty for 1912) |
+| `H`, `H_measure` | Hydro share, measured with horsepower (1912, 1922) or kilowatts (1932, 1937) |
 
-Tables 3 and 4 in R, straight from the file:
+Which variables each table uses: the full equation is **Table 3, 1922 only** (F exists only for 1922). Table 4 drops F: it uses U, H and R in 1912 and 1922, and U, Y, H and R in 1932 and 1937.
 
 ```r
 d <- read.csv("https://raw.githubusercontent.com/gpiaser/regressions/main/stigler/regression_dataset.csv")
+# Table 3, 1922 (the full equation)
+lm(logP ~ R + logU + logF + logY + H, data = subset(d, year == 1922))
 # Table 4, 1912 and 1922
-lm(log_price ~ log_urban + hydro_share + regulated, data = subset(d, year == 1912))
-lm(log_price ~ log_urban + hydro_share + regulated, data = subset(d, year == 1922))
-# Table 3, 1922
-lm(log_price ~ log_urban + log_fuel_price + log_income + hydro_share + regulated, data = subset(d, year == 1922))
+lm(logP ~ R + logU + H, data = subset(d, year == 1912))
+lm(logP ~ R + logU + H, data = subset(d, year == 1922))
 # Table 4, 1932 and 1937
-lm(log_price ~ log_urban + log_income + hydro_share + regulated, data = subset(d, year == 1932))
-lm(log_price ~ log_urban + log_income + hydro_share + regulated, data = subset(d, year == 1937))
+lm(logP ~ R + logU + logY + H, data = subset(d, year == 1932))
+lm(logP ~ R + logU + logY + H, data = subset(d, year == 1937))
 ```
 
 ## Control variables of Tables 3 and 4 (collected from the original sources)
