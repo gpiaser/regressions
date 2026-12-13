@@ -249,11 +249,11 @@ reg_table(m3_22, digits = 4); summary(m3_22)$r.squared
 subset(pub, table == 3 & dependent == "log revenue per kWh" & year == 1922, c(variable, estimate, std_error))
 #                     ours                published
 #   log urban pop    -0.077 (0.023)***   -0.059 (0.025)
-#   log fuel price   -0.236 (0.108)**    +0.060 (0.167)
+#   log fuel price   -0.238 (0.110)**    +0.060 (0.167)
 #   log income        0.357 (0.177)*      0.230 (0.204)
 #   hydro share      -0.403 (0.077)***   -0.498 (0.083)
 #   regulation       -0.140 (0.059)**    -0.0109 (0.0068)
-#   R2 with / without regulation  0.627 / 0.575   vs   0.567 / 0.540
+#   R2 with / without regulation  0.627 / 0.576   vs   0.567 / 0.540
 # Look at the regulation row. The published coefficient AND its standard error
 # are about 10 times smaller than ours, and 10 times smaller than the same
 # coefficient in Table 4 for the same year (s.e. 0.0596). Adding two controls
@@ -261,9 +261,10 @@ subset(pub, table == 3 & dependent == "log revenue per kWh" & year == 1922, c(va
 # Friedland found later (see the Discussion). With the error corrected,
 # regulation lowers the price by about 28% (pct(-0.140)), significant at 5%.
 pct(coef(m3_22)["regulated"])
-# Caveat: our fuel price uses assumed BTU contents (see README) and Idaho is an
-# outlier (almost no fuel, 99% hydro). Without Idaho the regulation coefficient
-# is still about -0.12 (0.06).
+# The fuel price converts every fuel into tons of coal with the Bureau of Mines
+# ratios that the Census itself used for 1922 (see README). Idaho is an outlier:
+# it burns almost no fuel (99% hydro), so its price per ton is absurd ($89).
+# Without Idaho, the fuel coefficient falls to -0.06 and regulation stays -0.12 (0.06).
 reg_table(update(m3_22, data = subset(d22, unit != "Idaho")), digits = 4)
 
 # ---- 10. Table 4, 1932 and 1937 -------------------------------------------------

@@ -77,11 +77,14 @@ Same variables for 1922 (commercial and municipal stations; `hp_internal_combust
 ### `fuel_1922.csv`
 
 `pF` in Table 3: "cost of fuel per BTU-equivalent ton of bituminous coal". Source: same volume, Table 81, pp. 142–145 (cost of fuel and quantity by kind, commercial and municipal stations). Columns: cost in dollars, quantities of anthracite (long tons), bituminous coal, coke (short tons), fuel oil (barrels), gas (thousand cubic feet), then `coal_equivalent_tons` and `fuel_price_per_coal_ton` = cost / coal equivalent.
-- The BTU contents are **our assumption** (the paper does not give its factors), in million BTU: bituminous 26.2 per short ton, anthracite 28.45 per long ton, coke 24.8, fuel oil 6.287 per barrel, gas 1.035 per thousand cubic feet.
+- Conversion to tons of coal: the ratios "supplied by the Bureau of Mines" that the Census used for its own 1922 total (Census of Electrical Industries 1927, Table 9 and its footnote, p. 26): 4 barrels of oil, 23,000 cubic feet of natural gas or 1.15 tons of coke = 1 ton of coal; anthracite is converted from long to short tons (× 1.12). The 1922 census does not separate natural from manufactured gas, and the Census treated all 1922 gas as natural. Check: with these ratios, the states add up to 30,200,529 tons, exactly the Census's 1922 figure.
+- Sensitivity: `coal_equivalent_tons_btu1937` and `fuel_price_per_coal_ton_btu1937` use the Bureau of Mines heat values printed in the 1937 census (Table 3, footnote, p. 11): anthracite 13,600 BTU per pound, bituminous and coke 13,100, fuel oil 6,000,000 per barrel, natural gas 1,075 per cubic foot. Table 3 hardly changes (regulation −0.141 instead of −0.140).
+- The paper does not say which factors it used.
+- The census gives no split of bituminous coal and lignite, and no heat value by state: every ton of coal counts the same.
 - North and South Carolina are printed together (both get the same price), and so are Delaware, Maryland and D.C.
 - West Virginia's gas quantity is illegible in the scan; 2,488,646 is the division total minus the other states.
 - Check: each division and the U.S. total add up exactly.
-- Idaho is an outlier: almost no fuel ($2,067 for 93 barrels; 99% hydro), so a price of $92.6 per ton.
+- Idaho is an outlier: almost no fuel ($2,067 for 93 barrels of oil; 99% hydro), so a price of $89 per ton. This comes from the data, not from the conversion.
 
 ### `generator_kw_1932_1937.csv`
 
@@ -113,15 +116,15 @@ Logs are base 10: natural logs give a hydro coefficient of −1.29. Nine states 
 |---|---|---|---|---|
 | Units | 47 | 47 | 42 | 39 |
 | log urban population | −0.055 (0.022) / −0.053 (0.024) | −0.077 (0.023) / −0.059 (0.025) | −0.069 (0.018) / −0.048 (0.014) | −0.075 (0.019) / −0.049 (0.016) |
-| log fuel price | | −0.236 (0.108) / +0.060 (0.167) | | |
+| log fuel price | | −0.238 (0.110) / +0.060 (0.167) | | |
 | log income per head | | 0.357 (0.177) / 0.230 (0.204) | 0.184 (0.088) / 0.141 (0.090) | 0.205 (0.122) / 0.123 (0.121) |
 | Hydro share | −0.474 (0.075) / −0.508 (0.081) | −0.403 (0.077) / −0.498 (0.083) | −0.344 (0.055) / −0.336 (0.058) | −0.287 (0.059) / −0.257 (0.059) |
 | **Regulation** | −0.084 (0.055) / −0.071 (0.060) | **−0.140 (0.059) / −0.0109 (0.0068)** | −0.057 (0.039) / −0.063 (0.041) | −0.089 (0.042) / −0.102 (0.043) |
-| R² with / without regulation | .568/.544 / .546/.531 | .627/.575 / .567/.540 | .617/.595 / .580/.554 | .526/.465 / .496/.413 |
+| R² with / without regulation | .568/.544 / .546/.531 | .627/.576 / .567/.540 | .617/.595 / .580/.554 | .526/.465 / .496/.413 |
 
 Each cell: ours / published. Table 4 is close in every year. Our urban coefficient is somewhat larger from 1932 on (we use the 1930 census for both 1932 and 1937; the paper does not say what it used).
 
-**Table 3, regulation.** The published coefficient and its standard error are both about ten times smaller than ours, and ten times smaller than Table 4's for the same year (s.e. 0.0068 vs 0.0596): adding two controls cannot do that. This matches the error Claire Friedland later found in the paper, which, according to Peltzman (1993), understated the effect of regulation by about an order of magnitude. Corrected, regulation lowers prices by about 28% in 1922, significant at 5%. The fuel price coefficient also differs (−0.24 vs +0.06); it depends on our assumed BTU factors and on Idaho. Without Idaho, regulation is still −0.12 (0.06).
+**Table 3, regulation.** The published coefficient and its standard error are both about ten times smaller than ours, and ten times smaller than Table 4's for the same year (s.e. 0.0068 vs 0.0596): adding two controls cannot do that. This matches the error Claire Friedland later found in the paper, which, according to Peltzman (1993), understated the effect of regulation by about an order of magnitude. Corrected, regulation lowers prices by about 28% in 1922, significant at 5%. The fuel price coefficient also differs (−0.24 vs +0.06): this comes from Idaho. Without Idaho it is −0.06 (0.15), and regulation is still −0.12 (0.06).
 
 ### Still missing
 
