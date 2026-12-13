@@ -41,7 +41,7 @@ Note: Table 4, domestic customers 1937, prints a standard error of .409 for the 
 
 ## Control variables of Tables 3 and 4 (collected from the original sources)
 
-The paper does not print its controls, so they are being rebuilt from the sources it names (or, when it names none, the obvious census source). Each file has a `source` column. **Status: urban population (1910–1930), income (1919–21, 1929–37) and the 1912 hydro share are done. With them, Table 4 for 1912 is replicated (section 8 of the R script). The hydro share for 1922, 1932 and 1937 and the fuel price are still missing.**
+The paper does not print its controls, so they are being rebuilt from the sources it names (or, when it names none, the obvious census source). Each file has a `source` column. **Status: all controls are rebuilt. Table 4 is replicated for 1912, 1922, 1932 and 1937, and Table 3 for 1922 (sections 8–10 of the R script). In Table 3 the published regulation coefficient looks about ten times too small: see below.**
 
 ### `urban_population_25000plus.csv`
 
@@ -58,7 +58,7 @@ Columns: `state`, `census_year` (1910, 1920, 1930), `pop_cities_100000_plus`, `p
 `Y` in the paper: per capita state income, in dollars. Columns: `state`, `year` (1929, 1930, 1931, 1932, 1937), `income_per_capita_dollars`.
 
 - Source: U.S. Office of Business Economics, *Personal Income by States since 1929* (Supplement to the Survey of Current Business, 1956), Table 2, p. 142. This is the source the paper cites (Table 3, note). Scan: [FRASER](https://fraser.stlouisfed.org/title/personal-income-states-since-1929-6154).
-- 1922 (Table 3) also needs the 1919–21 average from M. Leven, *Income in the Various States* (NBER, 1925), which is still missing. The paper interpolates linearly between the 1919–21 and 1929–31 averages.
+- 1922 (Table 3) also needs the 1919–21 average from M. Leven (next file). The paper interpolates linearly between the 1919–21 and 1929–31 averages: 1922 = 1919–21 + 0.2 × (1929–31 − 1919–21).
 
 ### `income_per_capita_1919_1921.csv`
 
@@ -69,6 +69,31 @@ Per capita total individual income from all sources, current dollars, 1919, 1920
 Horsepower of prime movers in commercial and municipal central stations, 1912: total, steam, water wheels and turbines, gas and oil engines, and `hydro_share` = water / total (the paper's definition for 1912 and 1922).
 Source: Census of Electrical Industries 1912, *Central Electric Light and Power Stations and Street and Electric Railways* (1915), Table 62, pp. 98–99 (scan: [Internet Archive](https://archive.org/details/cu31924030113058)).
 Check: for every state, total = steam + water + gas, and each column adds up to the printed U.S. total.
+
+### `horsepower_1922.csv`
+
+Same variables for 1922 (commercial and municipal stations; `hp_internal_combustion` replaces gas and oil engines). Source: Census of Electrical Industries 1922, *Central Electric Light and Power Stations* (1925), Table 35, pp. 66–68. Delaware, Maryland and D.C. are printed together. Check: for every state, total = steam + water + internal combustion, and each column adds up to the printed U.S. total.
+
+### `fuel_1922.csv`
+
+`pF` in Table 3: "cost of fuel per BTU-equivalent ton of bituminous coal". Source: same volume, Table 81, pp. 142–145 (cost of fuel and quantity by kind, commercial and municipal stations). Columns: cost in dollars, quantities of anthracite (long tons), bituminous coal, coke (short tons), fuel oil (barrels), gas (thousand cubic feet), then `coal_equivalent_tons` and `fuel_price_per_coal_ton` = cost / coal equivalent.
+- The BTU contents are **our assumption** (the paper does not give its factors), in million BTU: bituminous 26.2 per short ton, anthracite 28.45 per long ton, coke 24.8, fuel oil 6.287 per barrel, gas 1.035 per thousand cubic feet.
+- North and South Carolina are printed together (both get the same price), and so are Delaware, Maryland and D.C.
+- West Virginia's gas quantity is illegible in the scan; 2,488,646 is the division total minus the other states.
+- Check: each division and the U.S. total add up exactly.
+- Idaho is an outlier: almost no fuel ($2,067 for 93 barrels; 99% hydro), so a price of $92.6 per ton.
+
+### `generator_kw_1932_1937.csv`
+
+For 1932 and 1937 the paper measures the hydro share with generator capacity: hydroelectric kW / all kW. Columns: `kw_total`, `kw_fuel`, `kw_hydro`, `hydro_share`.
+- 1932: Census of Electrical Industries 1932, *Central Electric Light and Power Stations*, Table 27, p. 46.
+- 1937: Census of Electrical Industries 1937, *Electric Light and Power Industry*, Table 23, p. 39.
+- Printed together: Vermont and Rhode Island; Delaware, D.C. and Maryland; Arizona and New Mexico.
+- Check: total = fuel + hydro for every row, the printed percentages match, and each division and the U.S. total add up exactly.
+
+### `state_population_1920_1930.csv`
+
+Population of the states that the paper groups together, used to weight income per head inside a group. Source: Fifteenth Census (1930), *Population*, Vol. I, Table 5, p. 10.
 
 ### Replication of Table 4, 1912
 
@@ -82,10 +107,25 @@ Check: for every state, total = steam + water + gas, and each column adds up to 
 
 Logs are base 10: natural logs give a hydro coefficient of −1.29. Nine states had no city of 25,000 in 1910, so we use log10(U + 1); the paper does not say what it did. That probably explains the small gap on urban population.
 
+### Replication of Tables 3 and 4, 1922–1937
+
+| | Table 4 1922 | Table 3 1922 | Table 4 1932 | Table 4 1937 |
+|---|---|---|---|---|
+| Units | 47 | 47 | 42 | 39 |
+| log urban population | −0.055 (0.022) / −0.053 (0.024) | −0.077 (0.023) / −0.059 (0.025) | −0.069 (0.018) / −0.048 (0.014) | −0.075 (0.019) / −0.049 (0.016) |
+| log fuel price | | −0.236 (0.108) / +0.060 (0.167) | | |
+| log income per head | | 0.357 (0.177) / 0.230 (0.204) | 0.184 (0.088) / 0.141 (0.090) | 0.205 (0.122) / 0.123 (0.121) |
+| Hydro share | −0.474 (0.075) / −0.508 (0.081) | −0.403 (0.077) / −0.498 (0.083) | −0.344 (0.055) / −0.336 (0.058) | −0.287 (0.059) / −0.257 (0.059) |
+| **Regulation** | −0.084 (0.055) / −0.071 (0.060) | **−0.140 (0.059) / −0.0109 (0.0068)** | −0.057 (0.039) / −0.063 (0.041) | −0.089 (0.042) / −0.102 (0.043) |
+| R² with / without regulation | .568/.544 / .546/.531 | .627/.575 / .567/.540 | .617/.595 / .580/.554 | .526/.465 / .496/.413 |
+
+Each cell: ours / published. Table 4 is close in every year. Our urban coefficient is somewhat larger from 1932 on (we use the 1930 census for both 1932 and 1937; the paper does not say what it used).
+
+**Table 3, regulation.** The published coefficient and its standard error are both about ten times smaller than ours, and ten times smaller than Table 4's for the same year (s.e. 0.0068 vs 0.0596): adding two controls cannot do that. This matches the error Claire Friedland later found in the paper, which, according to Peltzman (1993), understated the effect of regulation by about an order of magnitude. Corrected, regulation lowers prices by about 28% in 1922, significant at 5%. The fuel price coefficient also differs (−0.24 vs +0.06); it depends on our assumed BTU factors and on Idaho. Without Idaho, regulation is still −0.12 (0.06).
+
 ### Still missing
 
-- `H` for 1922 (Table 3 and Table 4), 1932 and 1937 (Table 4): Census of Electrical Industries, *Central Electric Light and Power Stations*, 1922, 1932 and 1937 volumes. We found no scan we could download (HathiTrust blocks automated downloads).
-- `pF`, the price of fuel in dollars per BTU-equivalent ton of bituminous coal (1922 only). The paper does not name its source.
+- The output equation of Table 3 (log kWh sold) is not re-estimated: total kWh by state is not in this folder.
 
 ## Checks of the transcription
 
@@ -93,4 +133,4 @@ Logs are base 10: natural logs give a hydro coefficient of −1.29. Nine states 
 - **Table 1 (p. 5)**: recomputed from A1 + A2. 1912 is identical (6 states at 2.30 cents, 41 at 2.99). Later years are within a few hundredths of a cent, but the state counts differ by 1 or 2: the paper does not say exactly which combined units it used each year.
 - **Table 6 (p. 9), 1937**: ratio of domestic to industrial price recomputed from A3: 2.460 (32 regulated states) vs 2.047 (7 unregulated). The published figures are 2.459 and 2.047.
 - **Table 8 (p. 10), 1920**: re-estimated from Table 7. We get a constant of 3.24, sales growth 0.44 (0.22), years regulated −0.016 (0.010), and R² 0.26. Published: 3.27, 0.40 (0.23), −0.017 (0.010), R² 0.21. Close but not identical.
-- **Tables 3 and 4 (the main regressions) cannot be re-estimated**: the control variables (urban population, fuel cost, income per head, hydro share) are not printed in the paper.
+- **Tables 3 and 4**: the controls are not printed in the paper; they were rebuilt from the censuses (see above).
