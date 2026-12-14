@@ -26,8 +26,9 @@ Stars follow R's own `summary()` convention, which is also the one in the slides
 | `R/07_ancova.R` | To go further | ANCOVA: campaign effects controlling for income (parallel lines) |
 | `R/08_heteroskedasticity_robust_bootstrap.R` | 6 (technical) | Heteroskedasticity, robust standard errors, bootstrap |
 | `R/09_omitted_variable_more_data.R` | 6 (structural) | Omitted talent in a wage regression: more data gives a more precise wrong answer |
-| `R/10_finance_time_series.R` | 6 (technical) | S&P 500 prices vs returns (charts, 7-lag tables, OLS vs Newey-West standard errors), Dickey-Fuller test, spurious regression with Brent, random walks |
+| `R/10_finance_time_series.R` | 6 (technical) | S&P 500 prices vs returns (charts, 7-lag tables, OLS vs Newey-West standard errors), Dickey-Fuller test |
 | `R/11_stigler_electricity_regulation.R` | 6 (structural) | Real data: did state commissions lower electricity prices? Stigler and Friedland (1962), self-selection of regulated states |
+| `R/12_spurious_regression_sp500_brent.R` | 6 (technical) | Spurious regression: S&P 500 on Brent in levels, autocorrelated residuals, Durbin-Watson, R² > DW rule, same regression in daily changes; two independent random walks |
 
 ## Simulated data for the slides' examples (`simulated/`)
 

@@ -6,12 +6,10 @@
 #   For (a) and (b): two charts (today on yesterday), and two tables with 7 lags,
 #   ordinary least squares (OLS) next to Newey-West standard errors, which allow
 #   the residuals to have a changing variance and to be correlated over time.
-#   (c) Spurious regression: S&P 500 on Brent oil, in levels versus returns.
-#   (d) Two independent random walks look "significantly" related.
 # Charts and tables are also saved as PNG files in a folder "figures".
 # Packages: ggplot2, sandwich, lmtest, tseries (see 00_install_packages.R).
-# Data: finance/sp500_daily_1999_2018.csv and finance/sp500_brent_daily_2009_2018.csv
-#       (S&P 500: Yahoo Finance via the Python 'arch' package; Brent: U.S. EIA)
+# Data: finance/sp500_daily_1999_2018.csv
+#       (S&P 500: Yahoo Finance via the Python 'arch' package)
 # =============================================================================
 # ---- Helpers (repeated in every script so that each one runs on its own) ----
 # read_course_csv() looks for the file in your copy of the repository first
@@ -143,11 +141,17 @@ sum(coef(m_levels)[-1])              # the 7 slopes add up to about 1
 cor(prices$lag1, prices$lag2, use = "complete.obs")  # yesterday vs the day before: 0.998
 # The R-squared is huge because a price is close to yesterday's price.
 # That is not a forecast: a stock price is (close to) a random walk.
-# Newey-West fixes the standard errors for a changing variance and correlated
-# residuals, but not the real problem here: prices are NOT stationary (they
-# wander without coming back to an average). With non-stationary variables the
-# t statistics do not follow the usual law, robust or not, so the stars in both
-# columns should not be trusted. The cure is to work with returns, in (b).
+# Prices are NOT stationary: they wander without coming back to an average.
+# What does that change in this table?
+# - The t test of each lag taken alone is still (approximately) valid, even
+#   though prices wander (Sims, Stock and Watson, 1990). So the stars on lag1 and
+#   lag4 can be read as usual, with OLS or, better, Newey-West standard errors.
+# - What is NOT standard is the question that matters for a price: do the slopes
+#   add up to 1 (a random walk)? The usual t or F test of that is wrong; it needs
+#   the Dickey-Fuller tables (adf.test below). The joint F test "all lags = 0"
+#   is also non-standard, but it is useless anyway: of course they are not all 0.
+# - The R-squared only measures inertia (today is close to yesterday), not any
+#   power to forecast. For that, look at returns, in (b).
 adf.test(p)   # Augmented Dickey-Fuller: large p-value = cannot reject a unit root
 # (The slides report p = 0.63 from Python's adfuller, constant only; adf.test also
 #  includes a trend, so its p-value differs a little. Same conclusion.)
@@ -195,32 +199,5 @@ cor(residuals(m_returns)[-1]^2, head(residuals(m_returns), -1)^2)  # stormy days
 # stay the same: with OLS errors some lags look "significant"; with Newey-West
 # errors that allow for stormy periods, the evidence is weaker.
 
-# ---- (c) Spurious regression: S&P 500 on Brent --------------------------------
-d <- read_course_csv("finance/sp500_brent_daily_2009_2018.csv")
-d$date <- as.Date(d$date)
-before <- d[d$date <  as.Date("2014-07-01"), ]
-after  <- d[d$date >= as.Date("2014-07-01"), ]
-
-m_before <- lm(sp500 ~ brent, data = before)
-reg_table(m_before); summary(m_before)$r.squared   # Brent "explains" the S&P 500...
-m_after <- lm(sp500 ~ brent, data = after)
-reg_table(m_after); summary(m_after)$r.squared     # ...until it does not.
-
-# In returns (daily changes), the R-squared falls from 0.55 to about 0.13.
-# What is left is a real but modest day-to-day co-movement (on "risk-on" days both
-# rise), not the 10-points-per-dollar "law" that the levels suggested.
-ret <- data.frame(sp500 = 100 * diff(log(before$sp500)), brent = 100 * diff(log(before$brent)))
-reg_table(lm(sp500 ~ brent, data = ret))
-summary(lm(sp500 ~ brent, data = ret))$r.squared
-
-# ---- (d) Two random walks that have nothing to do with each other -------------
-set.seed(1)
-n_sims <- 1000; n <- 1250
-p_levels <- p_changes <- numeric(n_sims)
-for (s in 1:n_sims) {
-  a <- cumsum(rnorm(n)); b <- cumsum(rnorm(n))    # two independent random walks
-  p_levels[s]  <- summary(lm(a ~ b))$coefficients[2, 4]
-  p_changes[s] <- summary(lm(diff(a) ~ diff(b)))$coefficients[2, 4]
-}
-mean(p_levels  < 0.001)  # most of the time "***" (p < 0.1%), in levels
-mean(p_changes < 0.001)  # about 0.1%: as it should be, in changes
+# The S&P 500 / Brent spurious regression and the random-walk simulation are in
+# R/12_spurious_regression_sp500_brent.R
