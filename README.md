@@ -7,7 +7,7 @@ Every regression shown in the slides can be reproduced with the scripts in `R/`.
 
 1. Install R (and, if you like, RStudio).
 2. Download this repository (green **Code** button, then **Download ZIP**), unzip it, and open R in the unzipped folder.
-3. Run `R/00_install_packages.R` once. It installs four packages: `lmtest`, `sandwich`, `car`, `tseries`.
+3. Run `R/00_install_packages.R` once. It installs five packages: `lmtest`, `sandwich`, `car`, `tseries`, `ggplot2`.
 4. Open any script and run it line by line. Each script runs on its own: it reads its data from your copy of the repository, or downloads it from GitHub if it can't find it.
 
 Stars follow R's own `summary()` convention, which is also the one in the slides: \* 5%, \*\* 1%, \*\*\* 0.1% (and `.` for 10%). The scripts also print a small table, `reg_table()`, with the coefficient, standard error, p-value and stars on one line.
@@ -26,7 +26,7 @@ Stars follow R's own `summary()` convention, which is also the one in the slides
 | `R/07_ancova.R` | To go further | ANCOVA: campaign effects controlling for income (parallel lines) |
 | `R/08_heteroskedasticity_robust_bootstrap.R` | 6 (technical) | Heteroskedasticity, robust standard errors, bootstrap |
 | `R/09_omitted_variable_more_data.R` | 6 (structural) | Omitted talent in a wage regression: more data gives a more precise wrong answer |
-| `R/10_finance_time_series.R` | 6 (technical) | S&P 500 prices vs returns, Dickey-Fuller test, spurious regression with Brent, random walks |
+| `R/10_finance_time_series.R` | 6 (technical) | S&P 500 prices vs returns (charts, 7-lag tables, OLS vs Newey-West standard errors), Dickey-Fuller test, spurious regression with Brent, random walks |
 | `R/11_stigler_electricity_regulation.R` | 6 (structural) | Real data: did state commissions lower electricity prices? Stigler and Friedland (1962), self-selection of regulated states |
 
 ## Simulated data for the slides' examples (`simulated/`)
